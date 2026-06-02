@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-lg bg-warning shadow-sm">
+  <div class="container-fluid">
+    <div class="navbar-brand" href="#">
+      <img src="logo.png" alt="Logo" style="height: 40px; width: auto;" class="d-inline-block align-text-top">
+    </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-bold">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home">Inicio</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Inventario
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/inventario">Gestionar inventario</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Compras
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/compras">Registrar compra</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Ventas
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/ventas">Registrar venta</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button (click)="logout()" class="btn btn-outline-danger me-2 fw-bold">Cerrar sesión</button>
+    </div>
+  </div>
+</nav>
+
+<nav class="navbar fixed-bottom bg-warning">
+  <div class="container-fluid">
+    <div class="navbar-user-info">Usuario: {{userInfo?.username}}</div>
+    <div class="navbar-user-info">Correo: {{userInfo?.email}}</div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

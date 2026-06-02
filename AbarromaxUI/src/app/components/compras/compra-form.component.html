@@ -1,0 +1,111 @@
+<div class="pagina-formulario">
+  <div class="formulario-principal mx-auto mt-4" style="max-width: 900px;">
+    <div class="formulario-titulo">
+      <h2>{{isEditMode ? 'Editar Compra' : 'Registrar Compra'}}</h2>
+    </div>
+    <div class="formulario-contenido">
+      <form [formGroup]="compraForm" (ngSubmit)="onSubmit()">
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Serie</label>
+            <input type="text" class="form-control" formControlName="serie" placeholder="Ejem.: 001" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Número</label>
+            <input type="text" class="form-control" formControlName="numero" placeholder="Ejem.: 1" />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Fecha de Compra</label>
+            <input type="date" class="form-control" formControlName="fechaCompra" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Proveedor</label>
+            <select class="form-select" formControlName="idProveedor">
+              <option [value]="null">-- Seleccionar --</option>
+              @for (prov of proveedores; track $index) {
+                <option [value]="prov.idproveedor">{{prov.razonSocial}}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Detalle de compra -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <label class="form-label mb-0">Detalle de Compra</label>
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="agregarDetalle()">
+              + Agregar producto
+            </button>
+          </div>
+
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (detalle of detalles.controls; track $index) {
+                <tr [formGroup]="getDetalleGroup($index)">
+                  <td>
+                    <select class="form-select form-select-sm" formControlName="idProducto">
+                      <option [value]="null">-- Seleccionar --</option>
+                      @for (prod of productos; track $index) {
+                        <option [value]="prod.idproducto">{{prod.nombre}}</option>
+                      }
+                    </select>
+                  </td>
+                  <td>
+                    <input type="number" class="form-control form-control-sm"
+                           formControlName="cantidad" min="1"
+                           (input)="calcularSubtotal($index)" />
+                  </td>
+                  <td>
+                    <input type="number" step="0.01" class="form-control form-control-sm"
+                           formControlName="precio" min="0"
+                           (input)="calcularSubtotal($index)" />
+                  </td>
+                  <td>
+                    <input type="number" step="0.01" class="form-control form-control-sm"
+                           formControlName="subtotal" readonly />
+                  </td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-danger"
+                            (click)="eliminarDetalle($index)">✕</button>
+                  </td>
+                </tr>
+              }
+              @if (detalles.length === 0) {
+                <tr>
+                  <td colspan="5" class="text-center text-muted">Sin productos agregados</td>
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="text-end fw-bold">Total:</td>
+                <td colspan="2" class="fw-bold">S/ {{ calcularTotal() | number:'1.2-2' }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success" [disabled]="compraForm.invalid || detalles.length === 0">
+            {{isEditMode ? 'Actualizar' : 'Registrar'}}
+          </button>
+          <button type="button" (click)="cancelar()" class="btn btn-outline-secondary">Cancelar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

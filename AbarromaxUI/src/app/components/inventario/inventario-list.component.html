@@ -1,0 +1,98 @@
+<div class="crud-container mt-3">
+  <div class="crud-card">
+
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <h5 class="mb-0">Mantenimiento de Inventario</h5>
+      <div class="d-flex align-items-center gap-2">
+        <button (click)="exportarExcel()" class="btn btn-success">⬇ Exportar Excel</button>
+        <button (click)="crearNuevo()" class="btn btn-agregar-abarromax">+ Nuevo</button>
+        <div class="d-flex align-items-center" style="font-size: 1 rem;">
+          <label for="pageSize" class="mb-0 me-1" style="font-size: 0.95rem;">Resultados:</label>
+          <select id="pageSize" class="form-select form-select-sm shadow-none" style="width: auto; font-size: 0.85rem;" (change)="onPageSizeChange($event)">
+            <option value="5" [selected]="pageSize === 5">5</option>
+            <option value="10" [selected]="pageSize === 10">10</option>
+            <option value="25" [selected]="pageSize === 25">25</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      @if (productos.length === 0) {
+      <div class="alert alert-info text-center">
+        <strong>Cargando productos...</strong>
+        <p>Si esto tarda mucho, verifica que el backend esté corriendo correctamente.</p>
+      </div>
+      }
+
+       @if (productos.length > 0) {
+        <div class="alert alert-success">
+          <strong>✓</strong> Se encontraron {{totalElements}} producto(s) en {{totalPages}} página(s).
+        </div>
+       }
+
+       <div style="overflow-x: auto;">
+        <table id="producto" class="table table-crud" *ngIf="productos.length > 0">
+          <thead>
+            <tr>
+              <th class="d-none" scope="col">ID Producto</th>
+              <th scope="col">Codigo del producto</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Descripcion</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Stock Actual</th>
+              <th scope="col">Precio unitario</th>
+              <th scope="col">Activo</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let producto of productos">
+              <td class="d-none">{{producto.idproducto}}</td>
+              <td>{{producto.codProducto}}</td>
+              <td>{{producto.nombre}}</td>
+              <td>{{producto.descripcion}}</td>
+              <td>{{producto.nombreCategoria || 'Sin categoría'}}</td>
+              <td>{{producto.stockActual}}</td>
+              <td>{{producto.precioUnitario | number:'1.2-2'}}</td>
+              <td>{{producto.activo ? 'Sí' : 'No'}}</td>
+              <td>
+                <button (click)="editarProducto(producto.idproducto!)" class="btn btn-secondary btn-accion">Editar</button>
+                <button (click)="eliminarProducto(producto.idproducto!)" class="btn btn-danger btn-accion">Eliminar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       </div>
+
+      <div class="paginador-abarromax d-flex justify-content-center align-items-center gap-1" *ngIf="totalPages > 1">
+        <button (click)="goToPage(0)" [disabled]="currentPage === 0" class="btn btn-sm btn-outline-secondary d-none">
+          « Primero
+        </button>
+
+        <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0" class="btn btn-sm btn-outline-secondary d-none">
+          ‹ Anterior
+        </button>
+
+        <div class="d-flex gap-1">
+          <button *ngFor="let pageNum of pageNumbers"
+                  (click)="goToPage(pageNum - 1)"
+                  [class]="currentPage === pageNum - 1 ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline-secondary'">
+            {{pageNum}}
+          </button>
+        </div>
+
+        <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages - 1" class="btn btn-sm btn-outline-secondary d-none">
+          Siguiente ›
+        </button>
+
+        <button (click)="goToPage(totalPages - 1)" [disabled]="currentPage === totalPages - 1" class="btn btn-sm btn-outline-secondary d-none">
+          Último »
+        </button>
+      </div>
+
+      <br>
+      <br>
+    </div>
+  </div>
+</div>

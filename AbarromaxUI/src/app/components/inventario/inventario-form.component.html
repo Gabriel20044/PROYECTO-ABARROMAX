@@ -1,0 +1,76 @@
+<div class="pagina-formulario">
+  <div class="formulario-principal mx-auto mt-4" style="max-width: 800px;">
+    <div class="formulario-titulo">
+      <h2>{{isEditMode ? 'Editar Producto' : 'Registrar Producto'}}</h2>
+    </div>
+    <div class="formulario-contenido">
+      <form [formGroup]="productoForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <label class="form-label">Código del producto</label>
+          <input type="text" class="form-control" formControlName="codProducto" placeholder="Ejem.: PROD-999" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" formControlName="nombre" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-control" formControlName="descripcion"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Categoría</label>
+          <select class="form-select" formControlName="idcategoria">
+            <option [value]="null">-- Seleccionar --</option>
+            @for (cat of categorias; track cat.idcategoria) {
+              <option [value]="cat.idcategoria">{{cat.nombre}}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Producto Activo</label>
+          <div class="btn-group" role="group">
+            <input type="radio"
+                   class="btn-check"
+                   id="activoSi"
+                   autocomplete="off"
+                   formControlName="activo"
+                   [value]="true" />
+            <label class="btn btn-outline-secondary" for="activoSi">Sí</label>
+
+            <input type="radio"
+                   class="btn-check"
+                   id="activoNo"
+                   autocomplete="off"
+                   formControlName="activo"
+                   [value]="false" />
+            <label class="btn btn-outline-secondary" for="activoNo">No</label>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Stock actual</label>
+            <input type="number" class="form-control" formControlName="stockActual" min="0" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Precio unitario</label>
+            <input type="number" step="0.01" class="form-control" formControlName="precioUnitario" min="0" />
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success" [disabled]="productoForm.invalid">
+            {{isEditMode ? 'Actualizar' : 'Registrar'}}
+          </button>
+          <button type="button" (click)="cancelar()" class="btn btn-outline-secondary">Cancelar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
